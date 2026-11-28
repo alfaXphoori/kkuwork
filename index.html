@@ -32,9 +32,9 @@
   }
 
   /* ---------- stage: fixed 1920x1080 canvas scaled to the window ---------- */
-  .viewport { position: fixed; inset: 0; display: grid; place-items: center; }
+  .viewport { position: fixed; inset: 0; overflow: hidden; }
   .stage {
-    position: relative; width: 1920px; height: 1080px; flex: none;
+    position: absolute; left: 50%; top: 50%; width: 1920px; height: 1080px;
     transform-origin: center center;
     box-shadow: 0 30px 80px rgba(0,0,0,.45);
   }
@@ -158,9 +158,10 @@
 
   /* ---------- controls ---------- */
   .progress { position: fixed; left: 0; top: 0; height: 4px; background: var(--orange); transition: width .5s ease; z-index: 5; }
-  .controls { position: fixed; right: 20px; bottom: 16px; display: flex; gap: 8px; align-items: center; z-index: 5; }
+  .controls { position: fixed; right: 12px; top: 12px; display: flex; gap: 6px; align-items: center; z-index: 5; opacity: 0; transition: opacity .4s ease; }
+  .controls.show, .controls:focus-within { opacity: 1; }
   .controls button {
-    width: 44px; height: 44px; border-radius: 50%; border: 1px solid rgba(255,255,255,.25);
+    width: 38px; height: 38px; border-radius: 50%; border: 1px solid rgba(255,255,255,.25);
     background: rgba(20,33,61,.75); color: #F7F6F2; font-size: 20px; cursor: pointer;
   }
   .controls button:hover { background: var(--orange-text); }
@@ -360,7 +361,7 @@
   // Scale the 1920x1080 stage to fit the window (letterboxed).
   function fit() {
     const s = Math.min(window.innerWidth / 1920, window.innerHeight / 1080);
-    stage.style.transform = `scale(${s})`;
+    stage.style.transform = `translate(-50%, -50%) scale(${s})`;
   }
 
   // Count-up animation for the big statistics.
@@ -419,6 +420,18 @@
     if (Math.abs(dx) > 50) show(current + (dx < 0 ? 1 : -1));
     x0 = null;
   });
+
+  // Show the buttons on mouse movement or touch, hide them again after 2.5 s.
+  const controls = document.querySelector('.controls');
+  let hideTimer;
+  const reveal = () => {
+    controls.classList.add('show');
+    clearTimeout(hideTimer);
+    hideTimer = setTimeout(() => controls.classList.remove('show'), 2500);
+  };
+  document.addEventListener('mousemove', reveal);
+  document.addEventListener('touchstart', reveal, { passive: true });
+  reveal();
 
   window.addEventListener('resize', fit);
   fit();
