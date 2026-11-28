@@ -4,7 +4,7 @@
 
 A 4-slide HTML presentation (background & problem, objectives, roadmap with practical tips) with light animations.
 
-**Open:** `index.html` in any browser (or via GitHub Pages).
+**Open:** `assign01.html` in any browser (or via GitHub Pages).
 
 **Controls:** `→` / `Space` next · `←` previous · `F` full screen · swipe on touch screens · `#2` in the URL jumps to slide 2.
 Animations respect the system "reduce motion" setting.
