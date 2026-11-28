@@ -10,22 +10,25 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400..700&family=Inter:wght@400;600&display=swap">
 <style>
   :root {
-    --navy: #26282C;
-    --navy-2: #34373C;
-    --light: #F5F5F3;
-    --light-2: #E9EAEC;
-    --orange: #E8742A;
+    --navy: #1F2933;
+    --navy-2: #2B3742;
+    --light: #F3F5F4;
+    --light-2: #E6EBEA;
+    --orange: #F07A2D;
     --orange-text: #B4501A;
     --orange-bright: #F2994A;
-    --blue: #6B7078;
-    --muted: #55585E;
-    --muted-dark: #C8CACE;
-    --rule: #D6D7DA;
+    --blue: #6B7A86;
+    --muted: #52606D;
+    --muted-dark: #C5CED6;
+    --teal: #14A3A3;
+    --teal-text: #0B6E6D;
+    --teal-bright: #2EC4C4;
+    --rule: #D3DADF;
   }
   * { box-sizing: border-box; }
   html, body { margin: 0; height: 100%; }
   body {
-    background: #141518;
+    background: #11171D;
     font-family: 'Inter', Arial, sans-serif;
     color: var(--navy);
     overflow: hidden;
@@ -140,8 +143,8 @@
   .meter-head { display: flex; justify-content: space-between; }
   .meter-head p { color: var(--muted-dark); }
   .meter-head b { color: var(--orange-bright); }
-  .meter-track { height: 24px; border-radius: 12px; background: #3D4046; overflow: hidden; }
-  .meter-fill { height: 100%; background: linear-gradient(90deg, #8A8F97 0%, #8A8F97 70%, #E8742A 80%, #E8742A 100%); }
+  .meter-track { height: 24px; border-radius: 12px; background: #36424D; overflow: hidden; }
+  .meter-fill { height: 100%; background: linear-gradient(90deg, #8796A3 0%, #8796A3 70%, #F07A2D 80%, #F07A2D 100%); }
 
   /* ---------- slide 2: problem ---------- */
   .problem-grid { display: flex; gap: 80px; margin-top: 48px; flex: 1; }
@@ -166,7 +169,7 @@
   .plant-head { display: flex; justify-content: space-between; align-items: baseline; }
   .plant-head .val { color: var(--muted); }
   .plant-head .val b { color: var(--orange-text); }
-  .track { height: 40px; background: #E2E3E5; border-radius: 6px; overflow: hidden; }
+  .track { height: 40px; background: #DFE5E8; border-radius: 6px; overflow: hidden; }
   .bar { height: 40px; display: flex; }
   .seg { height: 100%; }
   .cause { color: var(--muted); }
@@ -184,7 +187,7 @@
 
   /* ---------- slide 4: roadmap ---------- */
   .flow { display: flex; align-items: stretch; gap: 20px; margin-top: 44px; }
-  .step { flex: 1; background: var(--light); border: 2px solid #CFD1D4; border-radius: 16px; padding: 28px 32px; display: flex; flex-direction: column; gap: 10px; }
+  .step { flex: 1; background: var(--light); border: 2px solid #CCD5DB; border-radius: 16px; padding: 28px 32px; display: flex; flex-direction: column; gap: 10px; }
   .step-tag { font-weight: 600; letter-spacing: 2px; text-transform: uppercase; color: var(--orange-text); }
   .step-text { color: var(--muted); }
   .step-out { color: var(--navy); margin-top: auto; }
@@ -195,17 +198,26 @@
   .tip-tag { font-weight: 600; color: var(--orange-bright); }
   .tip-text { color: var(--light); }
 
+  /* ---------- solution slides: teal = efficiency, orange stays = waste ---------- */
+  .solve .eyebrow { color: var(--teal-text); }
+  .solve.dark .eyebrow { color: var(--teal-bright); }
+  .solve .obj { border-top-color: var(--teal); }
+  .solve .verb { color: var(--teal-bright); }
+  .solve .step-tag { color: var(--teal-text); }
+  .solve .step { border-color: #B9D9D8; }
+  .solve .tip-tag { color: var(--teal-bright); }
+
   /* ---------- controls ---------- */
   .progress { position: fixed; left: 0; top: 0; height: 4px; background: var(--orange); transition: width .5s ease; z-index: 5; }
   .controls { position: fixed; right: 12px; top: 12px; display: flex; gap: 6px; align-items: center; z-index: 5; opacity: 0; transition: opacity .4s ease; }
   .controls.show, .controls:focus-within { opacity: 1; }
   .controls button {
     width: 38px; height: 38px; border-radius: 50%; border: 1px solid rgba(255,255,255,.25);
-    background: rgba(38,40,44,.8); color: #F5F5F3; font-size: 20px; cursor: pointer;
+    background: rgba(31,41,51,.8); color: #F3F5F4; font-size: 20px; cursor: pointer;
   }
   .controls button:hover { background: var(--orange-text); }
   .controls button:focus-visible { outline: 3px solid var(--orange-bright); outline-offset: 2px; }
-  .counter { color: #C8CACE; font: 600 16px 'Inter', Arial, sans-serif; min-width: 52px; text-align: center; }
+  .counter { color: #C5CED6; font: 600 16px 'Inter', Arial, sans-serif; min-width: 52px; text-align: center; }
   .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 </style>
 </head>
@@ -220,8 +232,8 @@
     <svg class="cover-art" viewBox="0 0 560 640" width="560" height="640" role="img" aria-label="Animated illustration: a factory builds up, its windows light up, and heat escapes from its roof and chimney">
       <defs>
         <radialGradient id="coverGlow">
-          <stop offset="0" stop-color="#E8742A" stop-opacity=".22"/>
-          <stop offset="1" stop-color="#E8742A" stop-opacity="0"/>
+          <stop offset="0" stop-color="#F07A2D" stop-opacity=".22"/>
+          <stop offset="1" stop-color="#F07A2D" stop-opacity="0"/>
         </radialGradient>
       </defs>
       <circle class="cover-glow" cx="300" cy="360" r="300" fill="url(#coverGlow)"/>
@@ -235,17 +247,17 @@
       </g>
       <g class="heat" fill="none" stroke-linecap="round">
         <path d="M330 150 C 310 120, 350 95, 330 65 C 312 38, 345 18, 330 0" stroke="#F2994A" stroke-width="8"/>
-        <path d="M390 170 C 370 140, 410 115, 390 85 C 372 58, 405 38, 390 20" stroke="#E8742A" stroke-width="8" opacity=".75"/>
+        <path d="M390 170 C 370 140, 410 115, 390 85 C 372 58, 405 38, 390 20" stroke="#F07A2D" stroke-width="8" opacity=".75"/>
         <path d="M90 300 C 75 275, 105 255, 90 230" stroke="#F2994A" stroke-width="6" opacity=".6"/>
         <path d="M210 300 C 195 275, 225 255, 210 230" stroke="#F2994A" stroke-width="6" opacity=".6"/>
       </g>
       <g class="build" style="--d:.8s">
-        <rect x="320" y="170" width="80" height="250" rx="6" fill="#8A8F97"/>
-        <rect x="320" y="200" width="80" height="14" fill="#E8742A"/>
+        <rect x="320" y="170" width="80" height="250" rx="6" fill="#8796A3"/>
+        <rect x="320" y="200" width="80" height="14" fill="#F07A2D"/>
       </g>
-      <polygon class="build" style="--d:.62s" points="20,420 20,320 140,380 140,320 260,380 260,320 320,350 320,420" fill="#8A8F97"/>
-      <rect class="build" style="--d:.4s" x="20" y="410" width="520" height="210" rx="8" fill="#4A4D53"/>
-      <rect class="build" style="--d:.55s" x="400" y="300" width="140" height="120" fill="#5A5E65"/>
+      <polygon class="build" style="--d:.62s" points="20,420 20,320 140,380 140,320 260,380 260,320 320,350 320,420" fill="#8796A3"/>
+      <rect class="build" style="--d:.4s" x="20" y="410" width="520" height="210" rx="8" fill="#3E4A56"/>
+      <rect class="build" style="--d:.55s" x="400" y="300" width="140" height="120" fill="#4C5966"/>
       <g fill="#F2994A">
         <rect class="window" style="--w:0" x="60" y="460" width="70" height="50" rx="4"/>
         <rect class="window" style="--w:1" x="160" y="460" width="70" height="50" rx="4"/>
@@ -253,8 +265,8 @@
         <rect class="window" style="--w:3" x="360" y="460" width="70" height="50" rx="4"/>
         <rect class="window" style="--w:4" x="430" y="340" width="80" height="40" rx="4"/>
       </g>
-      <rect class="build" style="--d:.7s" x="210" y="540" width="140" height="80" rx="4" fill="#26282C"/>
-      <rect class="ground" x="0" y="618" width="560" height="6" rx="3" fill="#C8CACE" opacity=".5"/>
+      <rect class="build" style="--d:.7s" x="210" y="540" width="140" height="80" rx="4" fill="#1F2933"/>
+      <rect class="ground" x="0" y="618" width="560" height="6" rx="3" fill="#C5CED6" opacity=".5"/>
     </svg>
 
     <div class="meter anim" style="--i:15" role="img" aria-label="Energy meter: of all energy going into a plant, up to 20 to 30 percent can be lost">
@@ -325,14 +337,14 @@
   </section>
 
   <!-- ===================== Slide 3: Objectives ===================== -->
-  <section class="slide dark" aria-label="Slide 3 of 4: Objectives">
+  <section class="slide dark solve" aria-label="Slide 3 of 4: Objectives">
     <p class="eyebrow anim" style="--i:0">02 · Objectives</p>
     <h2 class="anim" style="--i:1">Three objectives guide the study</h2>
 
     <div class="obj-row">
       <div class="obj anim" style="--i:2">
         <div class="obj-top">
-          <svg width="56" height="56" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="#F2994A" stroke-width="2"/><path d="m15.5 15.5 5 5" stroke="#F2994A" stroke-width="2" stroke-linecap="round"/></svg>
+          <svg width="56" height="56" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="#2EC4C4" stroke-width="2"/><path d="m15.5 15.5 5 5" stroke="#2EC4C4" stroke-width="2" stroke-linecap="round"/></svg>
           <span class="obj-num">01</span>
         </div>
         <p class="verb">Analyze</p>
@@ -341,7 +353,7 @@
 
       <div class="obj anim" style="--i:3">
         <div class="obj-top">
-          <svg width="56" height="56" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2" fill="none" stroke="#F2994A" stroke-width="2" stroke-linecap="round"/></svg>
+          <svg width="56" height="56" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2" fill="none" stroke="#2EC4C4" stroke-width="2" stroke-linecap="round"/></svg>
           <span class="obj-num">02</span>
         </div>
         <p class="verb">Evaluate</p>
@@ -350,7 +362,7 @@
 
       <div class="obj anim" style="--i:4">
         <div class="obj-top">
-          <svg width="56" height="56" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2.1h5c0-.9.4-1.6 1-2.1A6 6 0 0 0 12 3Z" fill="none" stroke="#F2994A" stroke-width="2" stroke-linejoin="round"/></svg>
+          <svg width="56" height="56" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2.1h5c0-.9.4-1.6 1-2.1A6 6 0 0 0 12 3Z" fill="none" stroke="#2EC4C4" stroke-width="2" stroke-linejoin="round"/></svg>
           <span class="obj-num">03</span>
         </div>
         <p class="verb">Develop</p>
@@ -362,7 +374,7 @@
   </section>
 
   <!-- ===================== Slide 4: Roadmap & tips ===================== -->
-  <section class="slide alt" aria-label="Slide 4 of 4: Study roadmap and practical tips">
+  <section class="slide alt solve" aria-label="Slide 4 of 4: Study roadmap and practical tips">
     <p class="eyebrow anim" style="--i:0">03 · From problem to action</p>
     <h2 class="anim" style="--i:1">Each objective feeds the next</h2>
 
@@ -373,14 +385,14 @@
         <p class="step-text">Consumption patterns in each plant type</p>
         <p class="step-out"><b>Output:</b> major sources of waste</p>
       </div>
-      <svg class="arrow" style="--i:3" width="56" height="32" viewBox="0 0 56 32" aria-hidden="true"><path d="M0 16h40M32 4l16 12-16 12" fill="none" stroke="#E8742A" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <svg class="arrow" style="--i:3" width="56" height="32" viewBox="0 0 56 32" aria-hidden="true"><path d="M0 16h40M32 4l16 12-16 12" fill="none" stroke="#14A3A3" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg>
       <div class="step anim" style="--i:4">
         <p class="step-tag">Step 2 · Evaluate</p>
         <h3>Compare solutions</h3>
         <p class="step-text">Energy-saving strategies and technologies</p>
         <p class="step-out"><b>Output:</b> what works best</p>
       </div>
-      <svg class="arrow" style="--i:5" width="56" height="32" viewBox="0 0 56 32" aria-hidden="true"><path d="M0 16h40M32 4l16 12-16 12" fill="none" stroke="#E8742A" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <svg class="arrow" style="--i:5" width="56" height="32" viewBox="0 0 56 32" aria-hidden="true"><path d="M0 16h40M32 4l16 12-16 12" fill="none" stroke="#14A3A3" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg>
       <div class="step anim" style="--i:6">
         <p class="step-tag">Step 3 · Develop</p>
         <h3>Recommend actions</h3>
